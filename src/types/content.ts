@@ -97,7 +97,7 @@ export interface LabProject {
 }
 
 export type SkillGroupId =
-  'frontend' | 'backend' | 'database' | 'ai' | 'devops' | 'analytics' | 'soft'
+  'frontend' | 'backend' | 'database' | 'ai' | 'devops' | 'testing' | 'analytics' | 'soft'
 
 export interface SkillGroup {
   /** Chave em `skills.groups.<id>`. */

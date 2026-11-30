@@ -35,12 +35,11 @@ export const skills: SkillGroup[] = [
       'Vercel',
       'Turborepo',
       'pnpm',
-      'Vitest',
-      'Playwright',
       'servers',
       'corporateEmail',
     ],
   },
+  { id: 'testing', items: ['Vitest', 'Playwright', 'Testing Library'] },
   { id: 'analytics', items: ['Google Tag Manager', 'Power BI', 'dataAnalysis'] },
   { id: 'soft', items: ['leadership', 'communication', 'projectManagement', 'teamwork'] },
 ]
