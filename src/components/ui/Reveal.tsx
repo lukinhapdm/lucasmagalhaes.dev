@@ -25,7 +25,9 @@ export function RevealGroup({
       variants={stagger(gap, delay)}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
+      // 'some': anima assim que qualquer parte entra na tela. Uma fração fixa (ex.: 0.15)
+      // falha em grupos altos, como o grid de projetos no celular, que ficava vazio.
+      viewport={{ once: true, amount: 'some' }}
       {...props}
     />
   )

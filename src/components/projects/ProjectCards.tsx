@@ -200,7 +200,7 @@ export function ProjectCard({ project, className }: { project: Project; classNam
 /** Grid bento com todos os projetos em destaque. */
 export function ProjectsBento() {
   return (
-    <RevealGroup gap={0.08} className="grid gap-4 md:grid-cols-6">
+    <RevealGroup gap={0.08} className="grid grid-cols-1 gap-4 md:grid-cols-6">
       {projects.map((p, i) => (
         <ProjectCard key={p.id} project={p} className={bento[i] ?? 'md:col-span-2'} />
       ))}
@@ -212,7 +212,7 @@ export function ProjectsBento() {
 export function LabGrid() {
   const { t } = useTranslation()
   return (
-    <RevealGroup gap={0.06} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <RevealGroup gap={0.06} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {labProjects.map((lab) => (
         <m.div key={lab.id} variants={fadeUp}>
           <Card tilt={5} className="group/lab h-full p-5">
