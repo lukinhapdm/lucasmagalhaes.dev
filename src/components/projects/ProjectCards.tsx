@@ -1,5 +1,13 @@
 import { m } from 'framer-motion'
-import { ArrowUpRight, Bot, Briefcase, Newspaper, Server, ShoppingCart } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Bot,
+  Briefcase,
+  CalendarCheck,
+  Newspaper,
+  Server,
+  ShoppingCart,
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { GithubIcon } from '@/components/icons/BrandIcons'
 import { BrowserFrame, Screenshot } from '@/components/projects/BrowserFrame'
@@ -20,6 +28,7 @@ const icons = {
   shopping: ShoppingCart,
   briefcase: Briefcase,
   newspaper: Newspaper,
+  calendar: CalendarCheck,
 } as const
 
 const statusTone: Record<
@@ -47,6 +56,7 @@ const bento = [
   'md:col-span-2',
   'md:col-span-3',
   'md:col-span-3',
+  'md:col-span-6',
 ]
 
 /** Selo de status do projeto (concluído, em desenvolvimento, em andamento). */

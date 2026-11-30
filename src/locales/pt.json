@@ -101,6 +101,18 @@
         "description": "Chatbot com Retrieval-Augmented Generation e LLM que responde perguntas sobre COVID-19 e unidades de saúde de Itabira/MG, com respostas fundamentadas em fontes oficiais.",
         "badge": "TCC · Engenharia de Computação"
       },
+      "agendei": {
+        "title": "Agendei: agendamento online",
+        "badge": "Monorepo · React + Angular",
+        "description": "Plataforma de agendamento para pequenos negócios (barbearias, salões, estúdios). Mesmo back-end Supabase com dois front-ends: app do cliente em React e painel do dono em Angular, com horários livres calculados no banco, login por magic link, RLS e agenda em tempo real.",
+        "images": {
+          "booking": "Agendamento",
+          "appointments": "Meus agendamentos",
+          "dashboard": "Painel do dono",
+          "agenda": "Agenda (mobile)"
+        },
+        "imageAlt": "Tela do Agendei: {{screen}}"
+      },
       "nodeblog": {
         "title": "Blog com painel administrativo",
         "badge": "Projeto final · Curso de Node.js",

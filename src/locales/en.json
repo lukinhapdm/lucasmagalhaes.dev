@@ -101,6 +101,18 @@
         "description": "Retrieval-Augmented Generation chatbot powered by an LLM that answers questions about COVID-19 and health units in Itabira/MG, grounded in official sources.",
         "badge": "Thesis · Computer Engineering"
       },
+      "agendei": {
+        "title": "Agendei: online booking",
+        "badge": "Monorepo · React + Angular",
+        "description": "Booking platform for small businesses (barbershops, salons, studios). One Supabase back-end with two front-ends: a React customer app and an Angular owner dashboard, with free slots computed in the database, magic-link login, RLS and a real-time agenda.",
+        "images": {
+          "booking": "Booking",
+          "appointments": "My appointments",
+          "dashboard": "Owner dashboard",
+          "agenda": "Agenda (mobile)"
+        },
+        "imageAlt": "Agendei screen: {{screen}}"
+      },
       "nodeblog": {
         "title": "Blog with admin panel",
         "badge": "Final project · Node.js course",
