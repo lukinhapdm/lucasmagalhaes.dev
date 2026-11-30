@@ -28,6 +28,36 @@ export const projects: Project[] = [
     status: 'done',
   },
   {
+    id: 'agendei',
+    icon: 'calendar',
+    tags: ['React', 'Angular', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Turborepo'],
+    status: 'done',
+    repo: 'https://github.com/lukinhapdm/agendei-react-angular',
+    url: 'https://agendei-react-angular.vercel.app',
+    gallery: [
+      {
+        src: '/projects/agendei/booking.webp',
+        key: 'booking',
+        address: 'agendei-react-angular.vercel.app/b/barbearia-demo',
+      },
+      {
+        src: '/projects/agendei/appointments.webp',
+        key: 'appointments',
+        address: 'agendei-react-angular.vercel.app/meus-agendamentos',
+      },
+      {
+        src: '/projects/agendei/dashboard.webp',
+        key: 'dashboard',
+        address: 'agendei-react-angular-admin.vercel.app/dashboard',
+      },
+      {
+        src: '/projects/agendei/agenda.webp',
+        key: 'agenda',
+        address: 'agendei-react-angular-admin.vercel.app/agenda',
+      },
+    ],
+  },
+  {
     id: 'nodeblog',
     icon: 'newspaper',
     tags: ['Node.js', 'Express', 'MongoDB', 'Passport', 'Handlebars'],

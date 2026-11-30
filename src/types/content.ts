@@ -68,7 +68,7 @@ export interface Project {
   /** Sites publicados (trabalhos para clientes), exibidos com prévia. */
   showcase?: ShowcaseSite[]
   /** Ícone do card (ver `icons` em `components/projects/ProjectCards.tsx`). */
-  icon: 'bot' | 'server' | 'shopping' | 'briefcase' | 'newspaper'
+  icon: 'bot' | 'server' | 'shopping' | 'briefcase' | 'newspaper' | 'calendar'
 }
 
 export interface ProjectImage {
