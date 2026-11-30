@@ -3,6 +3,7 @@ import {
   BarChart3,
   BrainCircuit,
   Container,
+  FlaskConical,
   Database,
   MonitorSmartphone,
   Server,
@@ -18,12 +19,19 @@ import { skills } from '@/data/skills'
 import { translateTerm } from '@/lib/i18n'
 import type { SkillGroupId } from '@/types/content'
 
+/** O último grupo ocupa as colunas que sobram na última linha, fechando o grid. */
+const lastSpan = {
+  sm: ['sm:col-span-2', ''][(skills.length - 1) % 2],
+  lg: ['lg:col-span-3', 'lg:col-span-2', ''][(skills.length - 1) % 3],
+}
+
 const groupIcons: Record<SkillGroupId, LucideIcon> = {
   frontend: MonitorSmartphone,
   backend: Server,
   database: Database,
   ai: BrainCircuit,
   devops: Container,
+  testing: FlaskConical,
   analytics: BarChart3,
   soft: Users,
 }
@@ -41,8 +49,7 @@ export function Skills() {
             <m.div
               key={group.id}
               variants={fadeUp}
-              // O último grupo ocupa a linha inteira para fechar o grid.
-              className={`skill-group ${i === skills.length - 1 ? 'sm:col-span-2 lg:col-span-3' : ''}`}
+              className={`skill-group ${i === skills.length - 1 ? `${lastSpan.sm} ${lastSpan.lg}` : ''}`}
             >
               <Card tilt={4} className="h-full p-6">
                 <div className="mb-5 flex items-center gap-3">
