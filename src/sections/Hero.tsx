@@ -2,6 +2,8 @@ import { m, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { ArrowDown, ArrowRight, Download, MapPin } from 'lucide-react'
 import { useRef, type PointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DecodeText } from '@/components/effects/DecodeText'
+import { ParticleNetwork } from '@/components/effects/ParticleNetwork'
 import { socialIcons } from '@/components/icons/socialIcons'
 import { ButtonLink } from '@/components/ui/Button'
 import { ExternalLink } from '@/components/ui/ExternalLink'
@@ -45,6 +47,8 @@ export function Hero() {
       onPointerMove={fancy ? handleMove : undefined}
       className="relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-20 outline-none"
     >
+      <ParticleNetwork className="absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] opacity-70" />
+
       {fancy && (
         <m.div
           aria-hidden
@@ -69,8 +73,12 @@ export function Hero() {
             <span className="mb-2 block font-mono text-base font-normal text-muted md:text-lg">
               {t('hero.greeting')}
             </span>
-            <span className="block text-5xl leading-[1.02] font-bold sm:text-6xl md:text-7xl lg:text-[5.25rem]">
-              {first} <span className="text-gradient">{rest.join(' ')}</span>
+            <span
+              data-text={profile.shortName}
+              className="glitch relative block text-5xl leading-[1.02] font-bold sm:text-6xl md:text-7xl lg:text-[5.25rem]"
+            >
+              <DecodeText text={first ?? ''} delay={0.2} />{' '}
+              <DecodeText text={rest.join(' ')} delay={0.35} className="text-gradient" />
             </span>
           </m.h1>
 

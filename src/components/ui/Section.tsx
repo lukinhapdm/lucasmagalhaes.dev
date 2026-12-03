@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DecodeText } from '@/components/effects/DecodeText'
 import { Reveal } from '@/components/ui/Reveal'
 import { cn } from '@/lib/cn'
 import { SECTIONS, type SectionId } from '@/lib/sections'
@@ -28,13 +29,13 @@ export function Section({ id, children, className, heading }: SectionProps) {
           <Reveal className="mb-12 md:mb-16">
             <p className="mb-3 font-mono text-xs tracking-wider text-accent uppercase">
               <span className="text-muted">{String(index).padStart(2, '0')} //</span>{' '}
-              {t(`${heading}.eyebrow`)}
+              <DecodeText text={t(`${heading}.eyebrow`)} />
             </p>
             <h2
               id={`${id}-title`}
               className="max-w-2xl text-3xl font-semibold tracking-tight text-balance md:text-5xl"
             >
-              {t(`${heading}.title`)}
+              <DecodeText text={t(`${heading}.title`)} delay={0.15} />
             </h2>
           </Reveal>
         )}
