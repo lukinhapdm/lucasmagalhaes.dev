@@ -2,6 +2,7 @@ import { ArrowLeft, FolderGit2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { LabGrid, ProjectsBento } from '@/components/projects/ProjectCards'
 import { DecodeText } from '@/components/effects/DecodeText'
+import { ParticleNetwork } from '@/components/effects/ParticleNetwork'
 import { Reveal } from '@/components/ui/Reveal'
 import { ROUTES, linkHandler } from '@/lib/router'
 
@@ -10,8 +11,9 @@ export default function ProjectsPage() {
   const { t } = useTranslation()
 
   return (
-    <div className="pt-28 pb-24 md:pt-36 md:pb-32">
-      <div className="container-page">
+    <div className="relative pt-28 pb-24 md:pt-36 md:pb-32">
+      <ParticleNetwork className="absolute inset-x-0 top-0 h-[100svh] [mask-image:linear-gradient(to_bottom,#000_45%,transparent)] opacity-70" />
+      <div className="relative container-page">
         <Reveal className="mb-12 md:mb-16">
           <a
             href={ROUTES.home}
