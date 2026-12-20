@@ -1,62 +1,56 @@
 import { m } from 'framer-motion'
-import { ArrowUpRight, Copy, Mail } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { socialIcons } from '@/components/icons/socialIcons'
-import { ButtonLink, buttonBase } from '@/components/ui/Button'
+import { ContactTerminal } from '@/components/contact/ContactTerminal'
+import { buildContactCommands } from '@/components/contact/contactCommands'
 import { Card } from '@/components/ui/Card'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { RevealGroup } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
+import { StatusDot } from '@/components/ui/StatusDot'
 import { fadeUp } from '@/lib/motion'
 import { profile } from '@/data/profile'
-import { useCopyEmail } from '@/hooks/useCopyEmail'
-import { cn } from '@/lib/cn'
 
-/** Contato: e-mail com botão de copiar + cards das redes sociais. */
+/** Contato: selo de disponibilidade, terminal interativo e cards das redes sociais. */
 export function Contact() {
-  const { t } = useTranslation()
-  const copyEmail = useCopyEmail()
+  const { t, i18n } = useTranslation()
+  const commands = useMemo(
+    () => buildContactCommands(profile, t, i18n.language),
+    [t, i18n.language],
+  )
 
   return (
     <Section id="contact" heading="contact">
       <RevealGroup gap={0.08} className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
         <m.div variants={fadeUp}>
-          <Card tilt={2} className="relative h-full overflow-hidden p-6 md:p-10">
+          <Card tilt={0} className="relative h-full overflow-hidden p-6 md:p-8">
             <div
               aria-hidden
               className="absolute -top-24 -right-24 size-64 rounded-full bg-gradient-accent opacity-20 blur-3xl"
             />
-            <p className="max-w-lg text-base leading-relaxed text-muted md:text-lg">
+            <p className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1 font-mono text-xs text-success">
+              <StatusDot pulse />
+              {t('contact.available')}
+            </p>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-muted md:text-lg">
               {t('contact.description')}
             </p>
-            <p className="mt-8 font-mono text-sm break-all text-fg md:text-lg">
-              <span className="text-accent">$</span> echo {profile.email}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => void copyEmail()}
-                className={cn(buttonBase, 'bg-gradient-solid font-semibold hover:brightness-110')}
-              >
-                <Copy aria-hidden className="size-4" />
-                {t('contact.copy')}
-              </button>
-              <ButtonLink href={`mailto:${profile.email}`} variant="secondary" magnetic>
-                <Mail aria-hidden className="size-4" />
-                {t('contact.send')}
-              </ButtonLink>
+            <div className="mt-6">
+              <ContactTerminal commands={commands} />
             </div>
           </Card>
         </m.div>
 
-        <div className="grid gap-4">
+        <div className="grid auto-rows-fr gap-4">
           {profile.socials.map((s) => {
             const Icon = socialIcons[s.id]
             if (!Icon) return null
             return (
-              <m.div key={s.id} variants={fadeUp}>
-                <Card tilt={5} className="group/social p-5">
-                  <div className="flex items-center gap-4">
+              <m.div key={s.id} variants={fadeUp} className="h-full">
+                <Card tilt={5} className="group/social flex h-full items-center p-5">
+                  <div className="flex w-full items-center gap-4">
                     <span className="grid size-11 place-items-center rounded-xl border border-border bg-surface-2 text-fg">
                       <Icon className="size-5" />
                     </span>

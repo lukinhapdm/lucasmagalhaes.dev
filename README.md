@@ -26,7 +26,7 @@ npm run og        # regenerate og.png and apple-touch-icon.png
 - Single-page home with anchor navigation, plus a dedicated `/projects` page (minimal History API router, no extra dependency).
 - PT-BR (default) and EN, with a one-time hint on load highlighting the language switch.
 - Dark (default) and light themes; both preferences are saved in `localStorage`.
-- Command palette (⌘K / Ctrl+K): navigate, switch theme/language, copy email, download CV, open social profiles.
+- Command palette (⌘K / Ctrl+K): navigate, switch theme/language, download CV, open social profiles.
 - Knowledge section as a carousel (3 cards on desktop, 2 on tablet, 1 on mobile).
 - Project cards with screenshot gallery and live-site previews.
 - CV download in the selected language.
@@ -45,7 +45,7 @@ Each item in `src/data` has an `id`; its text lives in the locale files under th
 
 | File                | Content                                                                                                                                                               | Text in                                              |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `profile.ts`        | name, email, socials (GitHub, Hugging Face, LinkedIn — array order = display order), CV URLs (PT/EN), "About" stats, Hero terminal lines                              | `hero.*`, `about.*`                                  |
+| `profile.ts`        | name, socials (GitHub, Hugging Face, LinkedIn — array order = display order), CV URLs (PT/EN), "About" stats, Hero terminal lines                              | `hero.*`, `about.*`                                  |
 | `experience.ts`     | companies, periods (`"YYYY-MM"`, `end: null` = current), location, tags; `during` (e.g. `'UNIFEI'`) marks experience gained while studying, shown grouped and compact | `experience.items.<id>`, `experience.academic`       |
 | `projects.ts`       | projects (status `done` / `wip` / `ongoing`, repo, icon, optional `gallery` of screenshots and `showcase` of live sites) and Lab cards                                | `projects.items.<id>`, `projects.lab.items.<id>`     |
 | `skills.ts`         | skill groups and chips                                                                                                                                                | `skills.groups.<id>`                                 |

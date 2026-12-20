@@ -1,14 +1,5 @@
 import { AnimatePresence, m } from 'framer-motion'
-import {
-  ArrowRight,
-  Copy,
-  CornerDownLeft,
-  Download,
-  Languages,
-  Moon,
-  Search,
-  Sun,
-} from 'lucide-react'
+import { ArrowRight, CornerDownLeft, Download, Languages, Moon, Search, Sun } from 'lucide-react'
 import {
   useEffect,
   useId,
@@ -21,7 +12,6 @@ import {
 import { useTranslation } from 'react-i18next'
 import { socialIcons } from '@/components/icons/socialIcons'
 import { profile } from '@/data/profile'
-import { useCopyEmail } from '@/hooks/useCopyEmail'
 import { useTheme } from '@/hooks/useTheme'
 import { cn } from '@/lib/cn'
 import { toggleLanguage } from '@/lib/i18n'
@@ -55,7 +45,6 @@ function openExternal(url: string) {
 function Palette({ onClose }: { onClose: () => void }) {
   const { t, i18n } = useTranslation()
   const { theme, toggleTheme } = useTheme()
-  const copyEmail = useCopyEmail()
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -102,13 +91,6 @@ function Palette({ onClose }: { onClose: () => void }) {
         perform: toggleLanguage,
       },
       {
-        id: 'copy',
-        group: 'actions',
-        label: t('palette.copyEmail'),
-        icon: Copy,
-        perform: () => void copyEmail(),
-      },
-      {
         id: 'cv',
         group: 'actions',
         label: t('palette.downloadCv'),
@@ -135,7 +117,7 @@ function Palette({ onClose }: { onClose: () => void }) {
           : []
       }),
     ]
-  }, [t, i18n.language, theme, toggleTheme, copyEmail])
+  }, [t, i18n.language, theme, toggleTheme])
 
   const filtered = useMemo(() => {
     const q = normalize(query.trim())

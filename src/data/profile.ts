@@ -4,7 +4,6 @@ export const profile: Profile = {
   name: 'Lucas Pinto de Magalhães',
   shortName: 'Lucas Magalhães',
   initials: 'LM',
-  email: 'lucaspintodemagalhaes@hotmail.com',
   location: 'São José dos Campos, SP — Brasil',
   siteUrl: 'https://lucasmagalhaes-dev.vercel.app',
   cvUrl: { pt: '/cv-lucas-magalhaes.pdf', en: '/cv-lucas-magalhaes-en.pdf' },

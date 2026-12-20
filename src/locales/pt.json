@@ -308,9 +308,21 @@
   "contact": {
     "eyebrow": "contato",
     "title": "Vamos construir algo juntos?",
-    "description": "Aberto a oportunidades, projetos e boas conversas sobre tecnologia. A forma mais rápida de falar comigo é por e-mail.",
-    "copy": "Copiar e-mail",
-    "send": "Enviar e-mail"
+    "description": "Aberto a oportunidades, projetos e boas conversas sobre tecnologia. Use o terminal abaixo ou me chame nas redes.",
+    "available": "Disponível para novas oportunidades",
+    "terminal": {
+      "label": "Comando do terminal",
+      "welcome": "Digite help ou clique num comando abaixo.",
+      "placeholder": "digite um comando…",
+      "helpTitle": "comandos disponíveis:",
+      "helpDesc": "lista os comandos",
+      "clearDesc": "limpa o terminal",
+      "openDesc": "abre meu {{name}}",
+      "cvDesc": "baixa meu currículo (PDF)",
+      "opening": "abrindo {{name}}…",
+      "downloading": "baixando currículo…",
+      "notFound": "comando não encontrado: {{cmd}} — digite help"
+    }
   },
   "palette": {
     "placeholder": "Digite um comando ou busque…",
@@ -323,16 +335,11 @@
     "goTo": "Ir para",
     "toggleTheme": "Alternar tema",
     "toggleLang": "Mudar idioma para English",
-    "copyEmail": "Copiar e-mail",
     "downloadCv": "Baixar CV",
     "hintNavigate": "navegar",
     "hintSelect": "selecionar",
     "hintClose": "fechar",
     "open": "Abrir {{name}}"
-  },
-  "toast": {
-    "emailCopied": "E-mail copiado para a área de transferência!",
-    "copyFailed": "Não foi possível copiar. Use o link de e-mail."
   },
   "footer": {
     "built": "Feito com React, TypeScript & Tailwind.",
