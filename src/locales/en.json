@@ -308,9 +308,21 @@
   "contact": {
     "eyebrow": "contact",
     "title": "Let's build something together?",
-    "description": "Open to opportunities, projects and good conversations about technology. The fastest way to reach me is by email.",
-    "copy": "Copy email",
-    "send": "Send email"
+    "description": "Open to opportunities, projects and good conversations about technology. Use the terminal below or reach me on social.",
+    "available": "Available for new opportunities",
+    "terminal": {
+      "label": "Terminal command",
+      "welcome": "Type help or click a command below.",
+      "placeholder": "type a command…",
+      "helpTitle": "available commands:",
+      "helpDesc": "list commands",
+      "clearDesc": "clear the terminal",
+      "openDesc": "open my {{name}}",
+      "cvDesc": "download my résumé (PDF)",
+      "opening": "opening {{name}}…",
+      "downloading": "downloading résumé…",
+      "notFound": "command not found: {{cmd}} — type help"
+    }
   },
   "palette": {
     "placeholder": "Type a command or search…",
@@ -323,16 +335,11 @@
     "goTo": "Go to",
     "toggleTheme": "Toggle theme",
     "toggleLang": "Switch language to Português",
-    "copyEmail": "Copy email",
     "downloadCv": "Download CV",
     "hintNavigate": "navigate",
     "hintSelect": "select",
     "hintClose": "close",
     "open": "Open {{name}}"
-  },
-  "toast": {
-    "emailCopied": "Email copied to clipboard!",
-    "copyFailed": "Couldn't copy. Use the email link instead."
   },
   "footer": {
     "built": "Built with React, TypeScript & Tailwind.",

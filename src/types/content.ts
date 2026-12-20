@@ -1,7 +1,7 @@
 /** Mês no formato "AAAA-MM". */
 export type YearMonth = `${number}-${number}`
 
-export type SocialId = 'github' | 'linkedin' | 'huggingface' | 'email'
+export type SocialId = 'github' | 'linkedin' | 'huggingface'
 
 export interface Social {
   id: SocialId
@@ -26,7 +26,6 @@ export interface Profile {
   name: string
   shortName: string
   initials: string
-  email: string
   location: string
   siteUrl: string
   /** Currículo em PDF por idioma (gerados por `npm run cv`). */
