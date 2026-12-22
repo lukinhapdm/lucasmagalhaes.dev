@@ -5,7 +5,6 @@ import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { ScrollProgress } from '@/components/layout/ScrollProgress'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
-import { ToastProvider } from '@/components/providers/ToastProvider'
 import { useTranslation } from 'react-i18next'
 import { ROUTES, useRoute } from '@/lib/router'
 import { SECTIONS, scrollToSection, type SectionId } from '@/lib/sections'
@@ -82,36 +81,34 @@ export default function App() {
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <ThemeProvider>
-          <ToastProvider>
-            <a
-              href="#main"
-              className="sr-only z-[100] rounded-lg bg-surface px-4 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-            >
-              {t('a11y.skip')}
-            </a>
-            <Background />
-            <ScrollProgress />
-            <Header
-              onOpenPalette={openPalette}
-              onPreloadPalette={() => void loadPalette()}
-              onPreloadProjects={() => void loadProjectsPage()}
-            />
-            <main id="main" tabIndex={-1} className="outline-none">
-              {route === ROUTES.projects ? (
-                <Suspense fallback={<div className="min-h-screen" />}>
-                  <ProjectsPage />
-                </Suspense>
-              ) : (
-                <HomePage />
-              )}
-            </main>
-            <Footer />
-            {paletteMounted && (
-              <Suspense fallback={null}>
-                <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+          <a
+            href="#main"
+            className="sr-only z-[100] rounded-lg bg-surface px-4 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          >
+            {t('a11y.skip')}
+          </a>
+          <Background />
+          <ScrollProgress />
+          <Header
+            onOpenPalette={openPalette}
+            onPreloadPalette={() => void loadPalette()}
+            onPreloadProjects={() => void loadProjectsPage()}
+          />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {route === ROUTES.projects ? (
+              <Suspense fallback={<div className="min-h-screen" />}>
+                <ProjectsPage />
               </Suspense>
+            ) : (
+              <HomePage />
             )}
-          </ToastProvider>
+          </main>
+          <Footer />
+          {paletteMounted && (
+            <Suspense fallback={null}>
+              <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+            </Suspense>
+          )}
         </ThemeProvider>
       </MotionConfig>
     </LazyMotion>
