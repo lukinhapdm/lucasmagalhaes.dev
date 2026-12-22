@@ -95,10 +95,10 @@ src/
 │  ├─ icons/       Brand icons (GitHub, LinkedIn, Hugging Face) and the social icon map
 │  ├─ layout/      Header, LanguageHint, Footer, Background, ScrollProgress
 │  ├─ projects/    Project cards, bento grid, Lab grid, screenshot gallery
-│  ├─ providers/   Theme and toast
+│  ├─ providers/   Theme
 │  └─ ui/          Card, Button, Carousel, Chip, Reveal, Section, Terminal, Counter…
 ├─ data/           Typed content
-├─ hooks/          useTheme, useToast, useActiveSection, useTypewriter…
+├─ hooks/          useTheme, useActiveSection, useTypewriter…
 ├─ lib/            i18n, router (History API), sections (anchor scrolling), motion, cn, console easter egg
 ├─ locales/        pt.json, en.json
 ├─ pages/          HomePage (/), ProjectsPage (/projects, lazy-loaded)
